@@ -1,0 +1,132 @@
+.product-details {
+    padding: 100px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.product-image img {
+    width: 420px;
+    border-radius: 4px;
+}
+
+.product-info h1 {
+    font-size: 36px;
+}
+
+.product-info h2 {
+    color: #c9a24d;
+    margin: 15px 0;
+}
+
+.product-info p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.product-info ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.product-info li {
+    margin-bottom: 8px;
+}
+
+.product-info button {
+    padding: 12px 30px;
+    background: #111;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.product-info button:hover {
+    background: #c9a24d;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .product-details {
+        flex-direction: column;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .product-image img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .shop-grid {
+        padding: 30px;
+        gap: 25px;
+    }
+
+    .shop-header h1 {
+        font-size: 32px;
+    }
+}
+
+
+.cart-icon {
+    cursor: pointer;
+    font-size: 22px;
+    position: relative;
+}
+
+#cart-count {
+    background: #c9a24d;
+    color: black;
+    padding: 2px 8px;
+    border-radius: 50%;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+.cart-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.cart-box {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.cart-item button {
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background: #c9a24d;
+    border: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}

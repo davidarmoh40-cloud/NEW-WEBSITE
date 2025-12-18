@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | LUXE JEWELS</title>
+    <link rel="stylesheet" href="sec.pg .css">
+</head>
+<body>
+
+<header class="shop-header">
+    <h1>Our Collection</h1>
+    <p>Timeless elegance crafted with perfection</p>
+</header>
+
+<section class="shop-grid">
+
+    <a href="product.html" class="product-card">
+        <img src="img/004.jpg">
+        <h3>Diamond Ring</h3>
+        <p>$250</p>
+    </a>
+
+    <a href="product.html" class="product-card">
+        <img src="img/007.jpg">
+        <h3>Gold Necklace</h3>
+        <p>$320</p>
+    </a>
+
+    <a href="product.html" class="product-card">
+        <img src="img/07.jpg">
+        <h3>Pearl Earrings</h3>
+        <p>$180</p>
+    </a>
+
+    <a href="product.html" class="product-card">
+        <img src="img/01.jpg">
+        <h3>Luxury Bracelet</h3>
+        <p>$210</p>
+    </a>
+
+    <div class="product-card">
+    <img src="img/003.jpg">
+    <h3>Gold Ring</h3>
+    <p>$250</p>
+    <button onclick="addToCart('Gold Ring', 250)">Add to Cart</button>
+</div>
+
+</section>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    total += price;
+
+    document.getElementById("cart-count").innerText = cart.length;
+    updateCart();
+}
+
+function updateCart() {
+    const items = document.getElementById("cart-items");
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        items.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <span>$${item.price}</span>
+                <button onclick="removeItem(${index})">✖</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("cart-total").innerText = total;
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+
+    document.getElementById("cart-count").innerText = cart.length;
+    updateCart();
+}
+
+function openCart() {
+    document.getElementById("cartModal").style.display = "flex";
+}
+
+function closeCart() {
+    document.getElementById("cartModal").style.display = "none";
+}
+</script>
+</body>
+</html>
